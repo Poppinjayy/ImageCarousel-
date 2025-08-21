@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <title>imagecarousel</title>
+    <style>
+      .page {
+        text-align: center;
+        height: 100vh;
+        background: linear-gradient(180deg, #a77693, #174871);
+      }
+      .carousel-con{
+        display: none;
+      }
+      .carousel {
+        position: relative !important;
+        width: fit-content;
+        height: fit-content;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* border: 3px solid black; */
+      }
+      #carouselImg {
+        width: 45vw;
+        height: 50vh;
+      }
+      .carousel button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+      }
+      #prev,
+      #next {
+        position: absolute !important;
+      }
+      span {
+        font-size: 34px !important;
+      }
+      #prev {
+        left: 50px;
+      }
+      #next {
+        right: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="pt-5 pb-3">Want to create an Image Carousel?</h1>
+      <input
+        type="file"
+        id="myFiles"
+        accept=".png, .jpg"
+        onchange="pickPicture()"
+        multiple
+      />
+      <div class="carousel-con">
+        <div class="carousel mx-auto mt-4">
+          <button onclick="prev()" id="prev">
+            <span class="material-symbols-outlined"> arrow_back_ios </span>
+          </button>
+          <img src="" id="carouselImg" alt="" />
+          <button onclick="next()" id="next">
+            <span class="material-symbols-outlined"> arrow_forward_ios </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  let image = [];
+  function pickPicture(params) {
+    let myFiles = document.getElementById("myFiles").files;
+
+    if (!myFiles) {
+      alert("Please attach at least one file");
+      return;
+    }
+    let filesArray = Array.from(myFiles);
+
+    let carousel = document.querySelector(".carousel");
+    document.querySelector('.carousel-con').style.display = "block";
+
+    filesArray.forEach((file) => {
+      let reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.addEventListener("load", (ev) => {
+        console.log(ev);
+        image.push(ev.target.result);
+        console.log(ev.target.result);
+        if (image.length === 1) {
+          showSlide(0);
+        }
+      });
+    });
+  }
+
+  function showSlide(index) {
+    let imgtag = document.getElementById("carouselImg");
+    imgtag.src = image[index];
+  }
+
+  let currentIndex = 0;
+  function prev() {
+    if (image.length === 0) return;
+    currentIndex = (currentIndex + 1) % image.length;
+    showSlide(currentIndex);
+  }
+
+  function next() {
+    if (image.length === 0) return;
+    currentIndex = (currentIndex - 1 + image.length) % image.length;
+    showSlide(currentIndex);
+  }
+  function startSlide() {
+    setInterval(() => {
+      next();
+    }, 3000);
+  }
+  startSlide();
+</script>
